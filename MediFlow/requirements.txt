@@ -1,10 +1,16 @@
-streamlit>=1.50
-plotly>=5.20
-numpy>=1.26
-pandas>=2.1
-scipy>=1.11
-scikit-learn>=1.3
-joblib>=1.3
-torch>=2.2
-networkx>=3.0
+# Match the project environment for Streamlit and the Python model.
+streamlit==1.68.0
+plotly==5.23.0
+numpy==2.4.6
+pandas==3.1.1
+scipy==1.17.1
+scikit-learn==1.9.1
+joblib==1.4.2
+networkx==3.3
 pytest>=8.0
+# CPU-only PyTorch wheels for Community Cloud. No CUDA libraries are needed.
+torch @ https://download-r2.pytorch.org/whl/cpu/torch-2.8.0%2Bcpu-cp311-cp311-manylinux_2_28_x86_64.whl#sha256=cb06175284673a581dd91fb1965662ae4ecaba6e5c357aa0ea7bb8b84b6b7eeb ; sys_platform == 'linux' and platform_machine == 'x86_64' and python_version == '3.11'
+torch @ https://download-r2.pytorch.org/whl/cpu/torch-2.8.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=cb9a8ba8137ab24e36bf1742cb79a1294bd374db570f09fc15a5e1318160db4e ; sys_platform == 'linux' and platform_machine == 'x86_64' and python_version == '3.12'
+torch @ https://download-r2.pytorch.org/whl/cpu/torch-2.8.0%2Bcpu-cp313-cp313-manylinux_2_28_x86_64.whl#sha256=8f81dedb4c6076ec325acc3b47525f9c550e5284a18eae1d9061c543f7b6e7de ; sys_platform == 'linux' and platform_machine == 'x86_64' and python_version == '3.13'
+torch==2.8.0 ; sys_platform != 'linux' or platform_machine != 'x86_64'
+torch>=2.9 ; sys_platform == 'linux' and platform_machine == 'x86_64' and python_version >= '3.14'
