@@ -1,0 +1,13 @@
+[
+  "current_queue",
+  "active_patients",
+  "recent_arrivals",
+  "recent_completions",
+  "mean_recent_wait",
+  "wait_observed",
+  "mean_waiting_age",
+  "server_capacity",
+  "utilization",
+  "time_sin",
+  "time_cos"
+]

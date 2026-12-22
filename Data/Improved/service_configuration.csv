@@ -1,0 +1,8 @@
+service,median_service_minutes,servers
+CheckPatientType,2.55,2
+Fill_Information,5.0,1
+MedicalRecord1,0.25,1
+MedicalRecord2,0.25,1
+MedicalRecord3,2.87,1
+MedicalRecord4,1.82,1
+Triage,1.68,1

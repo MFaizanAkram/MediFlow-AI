@@ -1,0 +1,8 @@
+node_id,service
+0,CheckPatientType
+1,Fill_Information
+2,MedicalRecord1
+3,MedicalRecord2
+4,MedicalRecord3
+5,MedicalRecord4
+6,Triage

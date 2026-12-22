@@ -1,0 +1,9 @@
+source,target,transition_count,source_id,target_id
+CheckPatientType,MedicalRecord3,10,0,4
+CheckPatientType,MedicalRecord4,117,0,5
+CheckPatientType,Triage,112,0,6
+Fill_Information,MedicalRecord1,10,1,2
+Fill_Information,MedicalRecord2,4,1,3
+Triage,Fill_Information,14,6,1
+Triage,MedicalRecord1,74,6,2
+Triage,MedicalRecord2,24,6,3

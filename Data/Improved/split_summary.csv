@@ -1,0 +1,4 @@
+split,runs,records,congested,congestion_rate
+Training,42,15288,1325,8.67
+Validation,9,3276,317,9.68
+Testing,9,3276,270,8.24
