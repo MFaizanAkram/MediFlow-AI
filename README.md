@@ -67,6 +67,14 @@ The GCN found 252 of 270 positives overall. For desks below the threshold at obs
 
 The study used 100 paired evaluation seeds (101–200), three scenarios, three strategies and two policies. It sampled demand within each scenario. A single demo day uses the midpoint. Both movable strategies use a three-person queue trigger. The AI strategy adds forecasts and a donor check. A reactive rule achieved lower average waits on busy and high-congestion days. Flexible transfers also increased delays at some donor desks. Review individual desks alongside the overall average.
 
+### Direct comparison of transfer strategies
+
+From `MediFlow`, run `python scripts/compare_strategies.py` against the supplied 100-seed results. For high congestion with flexible staffing, AI minus reactive averaged **+0.525 minutes per visit**. The 95% paired percentile interval was −0.131 to +1.221 minutes (10,000 bootstrap draws, seed 42). This is an exploratory comparison of the two policies.
+
+### Reproduction checks
+
+The 29 simulation, model and allocation tests passed on a fresh clone. Executing all three notebooks with the CPU environment above reproduced all three sets of input tensors and labels exactly. A new training run gave F1 of 0.9167 (253 true positives), compared with 0.9164 (252 true positives) for the released checkpoint. The results tables and demo use the released weights and decision cutoff. To check inference without retraining, run the model tests or the web export check.
+
 ## Data and software credits
 
 The source is Marco Ferreira, [Synthetic Dataset of Emergency Healthcare Services](https://doi.org/10.5281/zenodo.14270002), Zenodo, 2024. The data and derived data in this repository, including the cleaned tables, generated scenarios, graph inputs and exported simulation observations, are shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changes include parsing, cleaning, temporal aggregation, simulated resampling and graph construction. No endorsement by the dataset author is implied.
