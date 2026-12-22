@@ -2,50 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MediFlow AI · Patient flow simulator</title>
-<link rel="stylesheet" href="style.css">
-<script src="app.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="0; url=https://mediflow-ai-gnn.streamlit.app/">
+<link rel="canonical" href="https://mediflow-ai-gnn.streamlit.app/">
+<title>MediFlow AI · Hospital Command Center</title>
 </head>
 <body>
-<header><div class="wrap top">
-  <span class="brand"><span class="mark" aria-hidden="true">✚</span> MediFlow <b>AI</b></span>
-  <span class="tag">Hospital digital twin</span>
-  <a href="https://github.com/MFaizanAkram/MediFlow-AI" target="_blank" rel="noopener">GitHub ↗</a>
-</div></header>
-<main class="wrap">
-<div class="headline"><div><h1>Patient flow simulator</h1>
-<p>Follow seven service desks through a simulated shift. Compare the same day under three staffing strategies.</p></div></div>
-<form id="settings">
-<label>Demand<select id="demand"><option value="Normal">Normal</option><option value="Busy">Busy</option><option selected value="High_Congestion">High congestion</option></select></label>
-<label>Staffing policy<select id="policy"><option value="flexible">Flexible</option><option value="strict">Strict</option></select></label>
-<label>Day seed<input id="seed" type="number" min="1" max="999999" value="42" required></label>
-<button id="run">Run day</button><button id="reset" type="button" class="plain">Reset</button>
-<div id="status" role="status">Loading the shift…</div>
-</form>
-<section class="timeline">
-<div class="playline"><time id="time">09:15</time><button id="play" disabled>▶ Play</button><select id="speed" aria-label="Playback speed"><option value="1300">1×</option><option value="650" selected>2×</option><option value="325">4×</option></select></div>
-<div class="range"><input aria-label="Simulation time" type="range" min="0" max="156" value="51" id="minute" disabled><div><span>05:00</span><span>18:00</span></div></div>
-</section>
-<div class="dash">
-<section class="panel">
-<div class="sectiontop"><h2>Service desks</h2><strong id="modeLabel">AI-assisted</strong></div>
-<div class="stats">
-<div>Waiting now<b id="queued">–</b></div><div>Mean wait <small>min / visit</small><b id="wait">–</b></div><div>Served <small>/ arrived</small><b id="served">–</b></div><div>Staff moves<b id="moves">–</b></div>
-</div>
-<table aria-label="Service queues and GCN forecasts"><thead><tr><th>Service</th><th>Queue</th><th>Busy / staff</th><th>GCN score</th></tr></thead><tbody id="desks"></tbody></table>
-<p class="note" id="forecast"></p>
-</section>
-<aside>
-<section class="panel"><h2>Compare mean wait</h2><p>Choose a strategy to see its queues and staff.</p><div id="modes"></div>
-<p class="note" id="difference"></p></section>
-<section class="panel"><h2>Latest staff moves</h2><div id="log"></div></section>
-</aside>
-</div>
-<details><summary>How to read the simulation</summary>
-<p>Each day starts with eight staff and identical patient plans for all strategies. The clock advances in five-minute steps. Mean wait includes time spent waiting by patients still in line. Served counts completed patient journeys.</p>
-<p>The GCN flags a desk when its score reaches 0.7933 for a queue of five or more in 15 minutes. Scores rank risk and are uncalibrated. Fixed staffing shows forecasts without moving staff. AI-assisted staffing uses forecasts and a three-person queue trigger. The reactive strategy uses the queue trigger alone.</p>
-<p>Strict staffing keeps at least one person per desk. Flexible staffing may temporarily empty four quieter desks. A transfer takes five minutes. Staff in transit appear as incoming. A lower overall wait can hide longer delays at individual desks.</p>
-<p>Seed 42 replays saved PyTorch runs. A new seed runs the Python simulator in your browser using Pyodide and the same weights in NumPy. The first custom run downloads the Python runtime. These single days use preset demand levels. See the repository for the 100-seed study.</p></details>
-<footer>Synthetic data only · Academic simulation for MGT488 · <a href="https://zenodo.org/records/14270002">Data by M. Ferreira</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer>
-</main></body></html>
+<p><a href="https://mediflow-ai-gnn.streamlit.app/">Open MediFlow AI on Streamlit</a></p>
+</body>
+</html>

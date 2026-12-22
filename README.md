@@ -3,17 +3,22 @@
 **GNN-Based Smart Hospital Patient Flow Digital Twin**  
 MGT488 · Advanced Deep Learning · COMSATS University Islamabad
 
-[Open the interactive simulator](https://mfaizanakram.github.io/MediFlow-AI/) · [Training notebook](Model/MediFlow_Model_Training.ipynb) · [Test results](Model/Evaluation/test_metrics.csv) · [Staffing comparisons](MediFlow/outputs/simulation_results/summary.csv)
+[Open the live Streamlit app](https://mediflow-ai-gnn.streamlit.app/) · [Training notebook](Model/MediFlow_Model_Training.ipynb) · [Test results](Model/Evaluation/test_metrics.csv) · [Staffing comparisons](MediFlow/outputs/simulation_results/summary.csv)
 
 Which service desk will have at least five people waiting in 15 minutes? MediFlow learns a score for each of seven connected services. A discrete-event simulator then tests whether moving staff between desks changes waiting times. All patient flows are synthetic. This is an academic simulation with no connection to a clinical system.
 
-## Try the web demo
+## Try the live Streamlit app
 
-Open the simulator, press **Play** and switch between **Fixed staffing**, **AI-assisted** and **Reactive rule**. Scrub to 18:00 to see results over the whole shift. Try the strict policy to see what happens when no desk can be left empty. Press **Run day** after changing the controls.
+The [Hospital Command Center](https://mediflow-ai-gnn.streamlit.app/) runs [MediFlow/app.py](MediFlow/app.py) with the original PyTorch checkpoint, simulation engine and dashboard. If Community Cloud has paused the app, wake it and let the model load.
 
-Seed 42 uses saved PyTorch trajectories for instant playback. A different seed downloads Pyodide and NumPy on first use, then runs the project’s Python simulation in a browser worker. A NumPy implementation evaluates the same trained weights. The browser edition shows queues, transfers, scores and policy comparisons. The local Streamlit edition also provides routing controls, alerts, model diagnostics and multi-run analytics.
+1. Keep **Mode B · AI-assisted (GNN)**, **High_Congestion**, seed **42** and flexible staffing selected. Click **Start simulation**.
+2. Click **Pause** when queues build up. Check **Hospital Simulation** for patients and staff at each desk. Open **AI Prediction** for the 15-minute forecasts and **Alerts & Recommendations** to inspect warnings.
+3. Open **Resource Management** to see staff transfers. **Business Impact** shows the saved 100-seed study, comparisons for a single day and options for running experiments.
+4. Use the sidebar to change demand, operating mode, routing probabilities or staffing. Press **Reset** to apply changes and restart the shift.
 
-## Run the full application
+The Streamlit Community Cloud entrypoint is `MediFlow/app.py` on `main`. The repository-level [theme configuration](.streamlit/config.toml) matches the local app. [Runtime dependencies](MediFlow/requirements.txt) include the CPU build of PyTorch for the Linux deployment.
+
+## Run the same Streamlit app locally
 
 Use Python 3.11 and a CPU build of PyTorch. From a terminal:
 
@@ -43,7 +48,7 @@ Run `python -m pip install -r requirements.txt` and `python -m jupyter lab` from
 3. [Graph preparation](Model/MediFlow_Data_Improved.ipynb) builds 60 synthetic days, features and splits in `Data/Improved`. The untimed outpatient service is excluded. Model inputs are scaled using training runs only.
 4. [Training](Model/MediFlow_Model_Training.ipynb) tunes the graph model and controls. Review weights, search logs, prediction rows, histories and metrics in `Model/Evaluation`. The app reads a frozen copy in `MediFlow/models/artifacts` so experimental retraining cannot silently change the demonstration.
 5. From `MediFlow`, run `python scripts/run_comparison.py` for the paired experiment. Use `--seeds 5 --policy flexible` for a quick run. Both commands write to `outputs/simulation_results`, overwriting the corresponding saved results.
-6. From the root, run `python MediFlow/scripts/build_web.py` to check all 3,276 test scores, compare flags, staff moves and queue trajectories, and rebuild the web assets. Preview with `python -m http.server 8080 --directory docs`. GitHub Pages serves `main/docs`.
+6. From `MediFlow`, run `python scripts/compare_strategies.py` to compare the AI and reactive strategies on the same evaluation seeds.
 
 ## What the results show
 
@@ -73,11 +78,11 @@ From `MediFlow`, run `python scripts/compare_strategies.py` against the supplied
 
 ### Reproduction checks
 
-The 29 simulation, model and allocation tests passed on a fresh clone. Executing all three notebooks with the CPU environment above reproduced all three sets of input tensors and labels exactly. A new training run gave F1 of 0.9167 (253 true positives), compared with 0.9164 (252 true positives) for the released checkpoint. The results tables and demo use the released weights and decision cutoff. To check inference without retraining, run the model tests or the web export check.
+The 29 simulation, model and allocation tests passed on a fresh clone. Executing all three notebooks with the CPU environment above reproduced all three sets of input tensors and labels exactly. A new training run gave F1 of 0.9167 (253 true positives), compared with 0.9164 (252 true positives) for the released checkpoint. The results tables and demo use the released weights and decision cutoff. To check inference without retraining, run the model tests with `python -m pytest tests/test_gnn.py -q` from `MediFlow`.
 
 ## Data and software credits
 
 The source is Marco Ferreira, [Synthetic Dataset of Emergency Healthcare Services](https://doi.org/10.5281/zenodo.14270002), Zenodo, 2024. The data and derived data in this repository, including the cleaned tables, generated scenarios, graph inputs and exported simulation observations, are shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changes include parsing, cleaning, temporal aggregation, simulated resampling and graph construction. No endorsement by the dataset author is implied.
 
-The team trained the model in this project. Its graph operation follows [Kipf and Welling](https://arxiv.org/abs/1609.02907), and training uses [AdamW](https://arxiv.org/abs/1711.05101). Software includes [Python](https://python.org/), [PyTorch](https://pytorch.org/), [NumPy](https://numpy.org/), [pandas](https://pandas.pydata.org/), [SciPy](https://scipy.org/), [scikit-learn](https://scikit-learn.org/), [joblib](https://joblib.readthedocs.io/), [NetworkX](https://networkx.org/), [Matplotlib](https://matplotlib.org/), [seaborn](https://seaborn.pydata.org/), [Jupyter](https://jupyter.org/), [Streamlit](https://streamlit.io/), [Plotly](https://plotly.com/python/), [pytest](https://pytest.org/) and [Pyodide](https://pyodide.org/).
+The team trained the model in this project. Its graph operation follows [Kipf and Welling](https://arxiv.org/abs/1609.02907), and training uses [AdamW](https://arxiv.org/abs/1711.05101). Software includes [Python](https://python.org/), [PyTorch](https://pytorch.org/), [NumPy](https://numpy.org/), [pandas](https://pandas.pydata.org/), [SciPy](https://scipy.org/), [scikit-learn](https://scikit-learn.org/), [joblib](https://joblib.readthedocs.io/), [NetworkX](https://networkx.org/), [Matplotlib](https://matplotlib.org/), [seaborn](https://seaborn.pydata.org/), [Jupyter](https://jupyter.org/), [Streamlit](https://streamlit.io/), [Plotly](https://plotly.com/python/) and [pytest](https://pytest.org/).
 
